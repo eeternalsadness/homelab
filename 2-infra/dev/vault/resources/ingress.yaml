@@ -11,7 +11,7 @@ metadata:
     gethomepage.dev/description: HashiCorp Vault
     gethomepage.dev/group: Platform
     gethomepage.dev/app: vault # optional, may be needed if app.kubernetes.io/name != ingress metadata.name
-    gethomepage.dev/icon: hashicorp-vault.png # icons from https://github.com/homarr-labs/dashboard-icons/tree/main/png
+    gethomepage.dev/icon: sh-hashicorp-vault.png # icons from https://github.com/homarr-labs/dashboard-icons/tree/main/png
     gethomepage.dev/name: Vault
     # health check
     gethomepage.dev/pod-selector: "app.kubernetes.io/name=vault"

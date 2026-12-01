@@ -8,7 +8,7 @@ metadata:
     gethomepage.dev/description: Prometheus
     gethomepage.dev/group: Platform
     gethomepage.dev/app: prometheus # optional, may be needed if app.kubernetes.io/name != ingress metadata.name
-    gethomepage.dev/icon: prometheus.png # icons from https://github.com/homarr-labs/dashboard-icons/tree/main/png
+    gethomepage.dev/icon: sh-prometheus.png # icons from https://github.com/homarr-labs/dashboard-icons/tree/main/png
     gethomepage.dev/name: Prometheus
     # health check
     gethomepage.dev/pod-selector: "app.kubernetes.io/name=prometheus"

@@ -2,3 +2,7 @@ kubeconfig
 *.crt
 *.key
 .DS_Store
+6-talos/secrets.yaml
+6-talos/controlplane.yaml
+6-talos/worker.yaml
+6-talos/talosconfig

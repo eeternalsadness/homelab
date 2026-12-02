@@ -12,7 +12,7 @@ talosctl gen config talos-proxmox-cluster https://192.168.0.75:6443 \
   --kubernetes-version "$kubernetes_version" \
   --config-patch @patches/common.yaml \
   --config-patch @patches/controlplane.yaml \
-  --output-types controlplane,talosconfig \
+  --output-types controlplane \
   --force \
   -o controlplane.yaml
 

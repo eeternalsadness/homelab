@@ -1,10 +1,4 @@
-machine:
-  network:
-    interfaces:
-      - interface: ens18
-        dhcp: true
-        vip:
-          ip: 192.168.0.75
+---
 cluster:
   apiServer:
     certSANs:

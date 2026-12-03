@@ -16,7 +16,7 @@ renovate:
   # You must accept the Mend Terms of Service to use the image.
   # Please read https://www.mend.io/terms-of-service/
   # Set this value to 'y' to consent.
-  mendRnvAcceptTos:
+  mendRnvAcceptTos: "y"
 
   # Provide a valid license key for Renovate Community Edition.
   # Use this key for up to 10 repos: eyJsaW1pdCI6IjEwIn0=.30440220457941b71ea8eb345c729031718b692169f0ce2cf020095fd328812f4d7d5bc1022022648d1a29e71d486f89f27bdc8754dfd6df0ddda64a23155000a61a105da2a1
@@ -25,86 +25,14 @@ renovate:
 
   # Which platform Mend Renovate will connect to.
   # valid values: "bitbucket-server", "github" or "gitlab"
-  mendRnvPlatform:
-
-  # API endpoint, include trailing slash. Examples: https://api.github.com/, https://gitlab.com/api/v4/
-  mendRnvEndpoint:
-
-  # Personal Access Token for bot account (GitLab only)
-  mendRnvGitlabPat:
-
-  # The GitHub App ID provided when you provisioned the Mend Renovate app. Force string format by quoting value.
-  mendRnvGithubAppId:
+  mendRnvPlatform: github
 
   # Optional: The GitHub bot user ID that can be found by calling `https://api.github.com/users/{appName}[bot]` under the `id` key.
   #  Force string format by quoting value.
-  mendRnvGithubBotUserId:
-
-  # A string representation of the private key provided by GitHub Enterprise when you provisioned Mend Renovate
-  mendRnvGithubAppKey:
-
-  # Renovate Bot user account (Bitbucket "User" access only)
-  mendRnvBitbucketUser:
-
-  # BitBucket access token for the bot user
-  mendRnvBitbucketPat:
-
-  # Optional: The URL of the Renovate Server plus '/webhook' suffix.
-  # Must be accessible to receive incoming calls from BitBucket Data Center.
-  mendRnvWebhookURL:
-
-  # Optional: A token used for searching/adding/removing repository webhooks.
-  # required if MEND_RNV_WEBHOOK_URL is set.
-  mendRnvAdminToken:
-
-  # Optional: Provide a path to persist the SQLite database (eg. '/db/renovate-ce.sqlite', where 'db' is defined as a volume)
-  # If you set cachePersistence.enabled to true, the default value for this setting will persist the SQLite database automatically
-  mendRnvSqliteFilePath: "/tmp/renovate/renovate-ce.sqlite"
+  # mendRnvGithubBotUserId:
 
   # Optional: Set User Agent Mend Renovate-ce will use to query the registries, Defaults to 'mend-renovate'
   mendRnvUserAgent:
-
-  # Required if Admin APIs are enabled.
-  mendRnvServerApiSecret:
-
-  # Optional: Set to 'true' to enable Admin APIs. Defaults to 'false'.
-  #
-  # deprecated: use mendRnvApiEnabled instead.
-  mendRnvAdminApiEnabled:
-
-  # Optional: Set to 'true' to enable APIs. Defaults to 'false'.
-  mendRnvApiEnabled:
-
-  # Optional: Set to 'true' to enable system APIs. Defaults to 'false'.
-  mendRnvSystemApiEnabled:
-
-  # Optional: Set to 'true' to enable jobs APIs. Defaults to 'false'.
-  mendRnvJobsApiEnabled:
-
-  # Optional: Set to 'true' to enable Reporting APIs. Defaults to 'false'.
-  #
-  # deprecated: use mendRnvReportingApiEnabled instead.
-  mendRnvReportingEnabled:
-
-  # Optional: Set to 'true' to enable Reporting APIs. Defaults to 'false'.
-  mendRnvReportingApiEnabled:
-
-  # Optional, defaults to 'renovate'
-  mendRnvWebhookSecret:
-
-  # Optional: Controls whether to enqueue webhook based jobs for disabled repositories.
-  # Accepted values:
-  #   "full":     Always enqueue jobs.
-  #   "minimal":  Don’t enqueue jobs for disabled repositories. Default.
-  #
-  # Note: Scheduled and API based jobs will still be triggered for these repositories.
-  mendRnvWebhookSkipDisabledRepoJobs:
-
-  # Personal Access Token for github.com (used for retrieving changelogs)
-  githubComToken:
-
-  # PIP index url to get packages from. Will be mounted as a secret
-  pipIndexUrl:
 
   # Existing secret with secret values with the following keys:
   #   mendRnvLicenseKey:
@@ -115,28 +43,21 @@ renovate:
   #   mendRnvServerApiSecret:
   #   githubComToken:
   #   pipIndexUrl:
-  existingSecret:
+  existingSecret: renovate-secrets
 
   # Optional, defaults to '0 * * * *' (hourly)
-  mendRnvCronJobSchedulerAll:
+  mendRnvCronJobSchedulerAll: "0 1 * * *" # daily
 
   # Optional, defaults to '0 0,4,8,12,16,20 * * *' (every 4 hours)
-  mendRnvCronAppSync:
+  mendRnvCronAppSync: "0 1 * * *" # daily as we only have 1 repo
 
   # defaults to 'true'
   mendRnvSyncOnStartup:
 
-  # defaults to 'bulk'
-  # GitHub users only: can be set to 'batch'
-  mendRnvSyncMode:
-
-  # Optional. Format: s3://bucket/dir1/dir2. Defines S3 storage location for saving job logs
-  mendRnvLogHistoryS3:
-
   # Optional, a string of a comma separated values. (e.g. `org1/*, org2/test*, org2/test*`). Same behavior as Renovate cli 'autodiscoverFilter' feature
   # Warning: The Renovate CLI 'autodiscover' configuration option is disabled.
   # Repository filtering should solely rely on server-side filtering using 'mendRnvAutoDiscoverFilter'.
-  mendRnvAutoDiscoverFilter:
+  mendRnvAutoDiscoverFilter: "homelab"
 
   # Optional. Accepted values: 'enabled', 'discovered', and 'disabled'. Defaults to 'discovered'.
   mendRnvEnqueueJobsOnStartup:
@@ -145,21 +66,10 @@ renovate:
   # It is recommended to use an external volume to preserve history.
   mendRnvLogHistoryDir:
 
-  # Optional: The number of days to save log files. Defaults to 30.
-  mendRnvLogHistoryTTLDays:
-
   # Optional: Specifies a 5-part cron schedule. Defaults to `0 0 * * *` (daily at midnight).
   # This cron job cleans up log history in the directory defined by `mendRnvLogHistoryDir`.
   # It deletes any log file that exceeds the `mendRnvLogHistoryTTLDays` value.
   mendRnvLogHistoryCleanupCron:
-
-  # Optional: Retention period for both `job_queue_history` and `task_queue_history` tables.
-  # Defaults to 120 - Must be a positive integer.
-  # Rows with `completed_at` older than this value are eligible for deletion.
-  mendRnvDatabaseHistoryTTLDays:
-
-  # Optional: Cron schedule for the database history tables cleanup job. Defaults to `0 0 * * *` (daily at midnight).
-  mendRnvDatabaseHistoryCleanupCron:
 
   # Optional. valid values: 'disabled', 'enabled', 'managed' and default to unset (see documentation)
   mendRnvForksProcessing:
@@ -234,13 +144,6 @@ renovate:
   #  npmrc: |
   #    //registry.npmjs.org/:_authToken=xxxxxx
 
-  # Existing secret with npmrc configuration with key:
-  #   .npmrc:
-  npmrcExistingSecret:
-
-  # Disable NodeJS SSL verify (do not use for production)
-  noNodeTlsVerify: false
-
   # Disable GIT SSL verify (do not use for production)
   noGitTlsVerify: false
 
@@ -256,18 +159,12 @@ renovate:
 
 postgresql:
   # if to use PostgreSQL, if set to 'false' SQLite will be used instead
-  enabled: false
+  enabled: true
   host:
   port:
   database:
   user:
   password:
-  # Authenticate to an Amazon RDS PostgreSQL instance with IAM database authentication
-  # instead of a static password. Takes precedence over 'password': when set to 'true',
-  # the chart does not set 'PGPASSWORD' on the container even if 'password' is provided.
-  # Requires 'MEND_RNV_POSTGRES_SSL_PEM_PATH' to point to the mounted RDS CA bundle.
-  # See ../../docs/configure-postgres-db-aws-iam-auth.md
-  iamAuthEnabled: false
 
 disableCacheVolume: false
 

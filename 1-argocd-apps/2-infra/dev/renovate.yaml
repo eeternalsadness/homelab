@@ -1,32 +1,32 @@
-# apiVersion: argoproj.io/v1alpha1
-# kind: Application
-# metadata:
-#   name: renovate
-#   namespace: argocd
-# spec:
-#   project: default
-#   destination:
-#     namespace: renovate
-#     server: "https://kubernetes.default.svc"
-#   sources:
-#     - chart: mend-renovate-ce
-#       repoURL: "https://mend.github.io/renovate-ce-ee"
-#       targetRevision: 15.12.0
-#       helm:
-#         valueFiles:
-#           - $values/2-infra/dev/renovate/values/values.yaml
-#     # values files reference
-#     - repoURL: "https://github.com/eeternalsadness/homelab.git"
-#       targetRevision: main
-#       ref: values
-#     # resources
-#     # - repoURL: "https://github.com/eeternalsadness/homelab.git"
-#     #   targetRevision: main
-#     #   path: 2-infra/dev/external-dns/resources
-#   syncPolicy:
-#     automated:
-#       prune: true
-#       selfHeal: true
-#     syncOptions:
-#       - CreateNamespace=true
-#       - ServerSideApply=true
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: renovate
+  namespace: argocd
+spec:
+  project: default
+  destination:
+    namespace: renovate
+    server: "https://kubernetes.default.svc"
+  sources:
+    # - chart: mend-renovate-ce
+    #   repoURL: "https://mend.github.io/renovate-ce-ee"
+    #   targetRevision: 15.12.0
+    #   helm:
+    #     valueFiles:
+    #       - $values/2-infra/dev/renovate/values/values.yaml
+    # # values files reference
+    # - repoURL: "https://github.com/eeternalsadness/homelab.git"
+    #   targetRevision: main
+    #   ref: values
+    # resources
+    - repoURL: "https://github.com/eeternalsadness/homelab.git"
+      targetRevision: main
+      path: 2-infra/dev/external-dns/resources
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

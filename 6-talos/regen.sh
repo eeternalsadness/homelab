@@ -5,7 +5,7 @@ set -euo pipefail
 # read -rp "Enter talos version: " talos_version
 # read -rp "Enter kubernetes version: " kubernetes_version
 
-talos_version="v1.12.12"
+talos_version="v1.13.13"
 kubernetes_version="v1.34.1"
 
 # regen controlplane config

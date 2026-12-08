@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: reloader
+  namespace: argocd
+spec:
+  project: default
+  destination:
+    namespace: reloader
+    server: "https://kubernetes.default.svc"
+  sources:
+    - chart: reloader
+      repoURL: "https://stakater.github.io/stakater-charts"
+      targetRevision: 2.2.21
+      helm:
+        valueFiles:
+          - $values/2-infra/dev/reloader/values/values.yaml
+    # values files reference
+    - repoURL: "https://github.com/eeternalsadness/homelab.git"
+      targetRevision: main
+      ref: values
+    # resources
+    # - repoURL: "https://github.com/eeternalsadness/homelab.git"
+    #   targetRevision: main
+    #   path: 2-infra/dev/reloader/resources
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

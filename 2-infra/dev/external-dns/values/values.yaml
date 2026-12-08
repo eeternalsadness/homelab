@@ -32,3 +32,9 @@ rbac:
     - apiGroups: ["traefik.containo.us", "traefik.io"]
       resources: ["ingressroutes", "ingressroutetcps", "ingressrouteudps"]
       verbs: ["get", "watch", "list"]
+
+deploymentAnnotations:
+  reloader.stakater.com/auto: "true"
+
+deploymentStrategy: # @schema additionalProperties: true
+  type: Recreate # @schema enum:[Recreate, RollingUpdate]; type:string; default: Recreate

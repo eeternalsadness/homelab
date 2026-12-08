@@ -224,7 +224,8 @@ serviceAccount:
 
 resources: {}
 
-annotations: {}
+annotations:
+  reloader.stakater.com/auto: "true" # enable reloader
 
 labels:
   deployment: {}

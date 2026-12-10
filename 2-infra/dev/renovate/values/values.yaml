@@ -29,6 +29,18 @@ renovate:
   # Optional: Set User Agent Mend Renovate-ce will use to query the registries, Defaults to 'mend-renovate'
   mendRnvUserAgent:
 
+  # Optional: Set to 'true' to enable APIs. Defaults to 'false'.
+  mendRnvApiEnabled: true
+
+  # Optional: Set to 'true' to enable system APIs. Defaults to 'false'.
+  mendRnvSystemApiEnabled: true
+
+  # Optional: Set to 'true' to enable jobs APIs. Defaults to 'false'.
+  mendRnvJobsApiEnabled: true
+
+  # Optional: Set to 'true' to enable Reporting APIs. Defaults to 'false'.
+  mendRnvReportingApiEnabled: true
+
   # Existing secret with secret values with the following keys:
   #   mendRnvLicenseKey:
   #   mendRnvGitlabPat:
@@ -90,7 +102,7 @@ renovate:
   mendRnvWorkerNodeArgs:
 
   # Optional. Set to 'true' to enable Prometheus /metrics endpoint. Defaults to 'false'.
-  mendRnvPrometheusMetricsEnabled:
+  mendRnvPrometheusMetricsEnabled: true
 
   # Optional. Set to 'true' to disable GlobalProxyAgent. Defaults to 'false'.
   mendRnvDisableGlobalAgent:
